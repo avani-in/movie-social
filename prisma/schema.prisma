@@ -1,0 +1,64 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id          String     @id @default(uuid())
+  username    String     @unique
+  email       String     @unique
+  displayName String?
+  bio         String?
+  avatarUrl   String?
+  createdAt   DateTime   @default(now())
+
+  logEntries  LogEntry[]
+  following   Follow[]   @relation("follower")
+  followers   Follow[]   @relation("followee")
+}
+
+model Movie {
+  id          String     @id @default(uuid())
+  tmdbId      Int        @unique
+  title       String
+  releaseYear Int?
+  posterPath  String?
+  cachedAt    DateTime   @default(now())
+
+  logEntries  LogEntry[]
+}
+
+model LogEntry {
+  id          String     @id @default(uuid())
+  userId      String
+  movieId     String
+  rating      Float?
+  review      String?
+  liked       Boolean    @default(false)
+  watchedOn   DateTime?
+  createdAt   DateTime   @default(now())
+
+  user        User       @relation(fields: [userId], references: [id])
+  movie       Movie      @relation(fields: [movieId], references: [id])
+}
+
+model Follow {
+  id          String     @id @default(uuid())
+  followerId  String
+  followeeId  String
+  createdAt   DateTime   @default(now())
+
+  follower    User       @relation("follower", fields: [followerId], references: [id])
+  followee    User       @relation("followee", fields: [followeeId], references: [id])
+
+  @@unique([followerId, followeeId])
+}
