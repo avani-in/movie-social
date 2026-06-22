@@ -18,9 +18,20 @@ export async function logMovie(
     create: { tmdbId, title, posterPath },
   });
 
-  await prisma.logEntry.create({
+  const log = await prisma.logEntry.create({
     data: { userId: user.id, movieId: movie.id },
   });
+
+  return log.id;
+}
+
+export async function rateMovie(logId: string, rating: number) {
+  await prisma.logEntry.update({
+    where: { id: logId },
+    data: { rating: rating },
+  });
+
+  revalidatePath("/profile");
 }
 
 export async function followUser(followerName: string, followeeName: string) {
