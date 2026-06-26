@@ -25,15 +25,6 @@ export async function logMovie(
   return log.id;
 }
 
-export async function rateMovie(logId: string, rating: number) {
-  await prisma.logEntry.update({
-    where: { id: logId },
-    data: { rating: rating },
-  });
-
-  revalidatePath("/profile");
-}
-
 export async function followUser(followerName: string, followeeName: string) {
   if (followerName === followeeName) return;
 
@@ -63,4 +54,13 @@ export async function unfollowUser(followerName: string, followeeName: string) {
   });
 
   revalidatePath(`/profile`);
+}
+
+export async function rateMovie(logId: string, rating: number) {
+  await prisma.logEntry.update({
+    where: { id: logId },
+    data: { rating: rating },
+  });
+
+  revalidatePath("/profile");
 }

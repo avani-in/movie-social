@@ -8,16 +8,20 @@ export default function MovieCard({
   tmdbId,
   title,
   posterPath,
+  initialRating,
+  initialLogId,
 }: {
   username: string;
   tmdbId: number;
   title: string;
   posterPath: string;
+  initialRating: number;
+  initialLogId: string | null;
 }) {
   const [saving, setSaving] = useState(false);
-  const [logged, setLogged] = useState(false);
-  const [logId, setLogId] = useState<string | null>(null);
-  const [rating, setRating] = useState(0);
+  const [logged, setLogged] = useState(initialLogId !== null);
+  const [logId, setLogId] = useState<string | null>(initialLogId);
+  const [rating, setRating] = useState(initialRating);
 
   async function handleClick() {
     setSaving(true);
