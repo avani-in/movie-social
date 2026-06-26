@@ -35,6 +35,7 @@ model Movie {
   cachedAt    DateTime   @default(now())
 
   logEntries  LogEntry[]
+  genres     MovieGenre[]
 }
 
 model LogEntry {
@@ -61,4 +62,22 @@ model Follow {
   followee    User       @relation("followee", fields: [followeeId], references: [id])
 
   @@unique([followerId, followeeId])
+}
+
+model Genre {
+  id   String @id @default(uuid())
+  name String @unique
+
+  movies MovieGenre[]
+}
+
+model MovieGenre {
+  id      String @id @default(uuid())
+  movieId String
+  genreId String
+
+  movie Movie @relation(fields: [movieId], references: [id])
+  genre Genre @relation(fields: [genreId], references: [id])
+
+  @@unique([movieId, genreId])
 }

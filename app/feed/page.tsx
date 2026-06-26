@@ -33,7 +33,8 @@ export default async function Feed({
       <h1>Your feed</h1>
       {followeeIds.length === 0 ? (
         <p>
-          You&apos;re not following anyone yet. Visit someone&apos;s profile to follow them.
+          You&apos;re not following anyone yet. Visit someone&apos;s profile
+          and follow them.
         </p>
       ) : logs.length === 0 ? (
         <p>The people you follow haven&apos;t logged anything yet.</p>
@@ -59,6 +60,13 @@ export default async function Feed({
                 <p style={{ margin: 0 }}>
                   <strong>{log.user.username}</strong> logged{" "}
                   <strong>{log.movie.title}</strong>
+                </p>
+                <p style={{ margin: 0, fontSize: "1.2rem", color: "#f5a623" }}>
+                  {log.rating
+                    ? [1, 2, 3, 4, 5].map((n) => (
+                        <span key={n}>{n <= log.rating! ? "★" : "☆"}</span>
+                      ))
+                    : <span style={{ fontSize: "0.8rem", color: "#999" }}>not rated</span>}
                 </p>
                 <p style={{ margin: 0, fontSize: "0.8rem", color: "#666" }}>
                   {log.createdAt.toLocaleDateString()}
